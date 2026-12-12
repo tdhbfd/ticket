@@ -1,0 +1,184 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name ="viewport" content="width=device-width,initial-scale=1.0">
+      <title> Doomsday vs sonic </title>  
+      <style>
+    * {box-sizing:border-box;}
+       html, body {
+        MARGIN: 0;
+        font-family: "segoe ui", system-ui, sans-serif;
+        background: #05070a;
+        color: #FFF;
+
+       }
+       .stage{ display: grid; grid-template-columns: 1fr minmax(260px,310px) 1fr; min-height: 100vh;}  
+       .doom{ --accent: #2f7a4a; --soft: #7fd9a0; --text: #e6f7ec; background: radial-gradient(ellipse at 50% 100%, #14301f 0%, #0a140e 55%,#060b08 100%); color:var(--text);}
+       .sonic{ --accent: #2f6fd0; --soft: #8db8f5; --text:#e6efff; background: radial-gradient(ellipse at 50% 100%, #12285a 0%, #0a1426 55%, #060a14 100%); color:var(--text);}
+       .side{ position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 32px 20px;}
+       .side canvas{ position: absolute; inset:0; width: 100%; height: 100%; pointer-events: none;}
+       .content{ position: relative; z-index: 1; width: 100%; max-width:460px; display: flex; flex-direction: column; align-items: center; gap: 15px; text-align: center;}
+       .label{color: var(--soft); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px;}
+       h1{ font-size: clamp(1.5rem, 2.6vw,2.1rem); margin:0; font-weight: 700;}
+       .date { color:var(--soft); font-size: 1rem; }
+       .desc{ color: var(--soft); line-height: 1.5; margin: 0; font-size: 0.95rem;}
+       .countdown{ display: flex; gap: 8px;}
+       .countdown div{ min-width: 62px; padding: 8px 6px ; background: rgba(0,0,0,0.45); border:1px solid var(--accent); border-radius: 6px;}
+       .countdown b{ display: block; font-size: 1.4rem; font-weight:600;}
+       .countdown span{ font-size: 0.75rem; color: var(--soft);}
+       .released { font-size: 1.2rem; font-weight: 600; color: var(--soft);}
+       .trailer{ width: 100%; aspect-ratio: 16/9; border: 2px solid var(--accent); border-radius: 10px; background: #000; overflow: hidden;position: relative; box-shadow: 0 8px 24px rgba(0,0,0,0.5);}
+      .trailer iframe{ position: absolute; inset: 0; width: 100%; height: 100%; border: 0;}
+      .center{ display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 28px 20px; background: #05070a; border-left: 1px solid rgba(255,255,255,0.12); border-right: 1px solid rgba(255,255,255,0.12); text-align:center;}
+       .vs{ width: 90px; height: 90px; display: flex; align-items: center; justify-content: center; border-radius:50%;border: 3px solid #fff; font-size: 2.2rem; font-weight: 800; font-style:italic; transform: rotate(-6deg); animation: pulse 2s ease-in-out infinite;}
+       @keyframes pulse{0% ,100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.4);} 50% { box-shadow: 0 0 0 14px rgba(255,255,255,0);} }
+       .poll { width: 100%; display: flex; flex-direction: column; gap :10px;}
+       .poll h2 { font-size: 1.05rem; margin: 0 0 4px; font-weight: 600;}
+       .vote-btn{ width: 100%; padding: 12px 10px; font: inherit; font-weight: 600; color: #fff; border: 2px solid transparent; border-radius: 8px; cursor: pointer;}
+       .vote-btn:hover{opacity: 0.9;}
+       .vote-btn:active{transform: scale(0.98);}
+       .vote-btn.picked{ border-color:#fff;}
+       #voteDoom{ background:#2f7a4a;}
+       #voteSonic{ background:#2f6fd0;}
+       .results{ display: none; flex-direction: column; gap:10px; margin-top: 8px; font-size: 0.85rem;}
+       .results.show{ display: flex;}
+       .bar-row{ display: flex; justify-content: space-between; margin-bottom: 4px;}
+       .bar-track{ height: 10px; border-radius: 5px; background: rgba(255,255,255,0.12); overflow: hidden;}
+      .bar-fill{ display: block; height: 100%; width: 0; transition: width 0.35s ease;}
+       #barDoom{ background: #4fc27a;}
+       #barSonic{ background: #5b9bf0;}
+       .note { font-size: 0.78rem; color: #8a93a0; margin: 2px 0 0;}
+       @media (max-width: 900px) {.stage{grid-template-columns: 1fr;} .center{ border-left:0; border-right: 0; border-top:1px solid rgba(255,255,255,0.12); border-bottom: 1px solid rgba(255,255,255,0.12);} .poll {max-width:320px;}}
+      </style>
+    </head>
+    <body> 
+        <main class="stage"><section class = "side doom"> <canvas id ="fxDoom"></canvas><div class="content"><span class="label">Film one</span><h1>Avengers:Doomsday</h1><div class="date"> in theaters December 18,2026</div><div class="countdown"data-target="2026-12-18t00:00:00"></div> <div class= "trailer"><iframe src="https://www.youtube.com/embed/Wb8Tq_HD4E8" title="Avengers: doomsday trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media;gyroscope; picture-in-picture" frameborder="0" allowfullscreen></iframe></div><p class="desc"> Avengers: assemble.</p></div></section> <section class="center"> <div class="vs">VS</div><div class="poll"> <h2> which one are you excited about?</h2><button class="vote-btn" id="voteDoom" type="button">Doomsday </button><button class="vote-btn" id="voteSonic" type="button">Sonic 4</button><div class="results" id="results"><div> <div class="bar-row"> <span> Doomsday</span><span id="pDoom">0%</span></div><div class="bar-track"> <i class="bar-fill" id="barDoom"></i></div></div><div><div class="bar-row"> <span> Sonic 4</span><span id="pSonic">0%</span></div><div class="bar-track"> <i class="bar-fill" id="barSonic"></i></div></div><p class="note"> Thanks for voting!</p></div></div></section><section class="side sonic"><canvas id="fxSonic"></canvas><div class="content"><span class ="label">Film two</span><h1>Sonic the Hedgehog 4</h1><div class="date"> in theaters March 19,2027</div><div class="countdown" data-target="2027-03-19T00:00:00"></div><div class="trailer"><iframe src="https://www.youtube.com/embed/lbnbHkpQRPw" title="Sonic the Hedgehog 4 trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" frameborder="0" allowfullscreen></iframe></div><p class="desc">Gotta GO Fast!</p></div></section></main>
+    <script>
+      const votes = { doom: 142, sonic: 118 };
+      let userChoice = null;
+try { userChoice = localStorage.getItem("box_office_showdown_vote"); } catch (e) {}
+      const btnDoom = document.getElementById("voteDoom");
+      const btnSonic = document.getElementById("voteSonic");
+      const resultsBox = document.getElementById("results");
+
+      function renderPoll() {
+        const total = votes.doom + votes.sonic;
+        const doomPct = Math.round((votes.doom / total) * 100);
+        const sonicPct = 100 - doomPct;
+
+        document.getElementById("pDoom").textContent = doomPct + "%";
+        document.getElementById("pSonic").textContent = sonicPct + "%";
+        document.getElementById("barDoom").style.width = doomPct + "%";
+        document.getElementById("barSonic").style.width = sonicPct + "%";
+        resultsBox.classList.add("show");
+
+        btnDoom.classList.toggle("picked", userChoice === "doom");
+        btnSonic.classList.toggle("picked", userChoice === "sonic");
+      }
+
+      function castVote(choice) {
+        if (userChoice === choice) return;
+        if (userChoice) votes[userChoice]--;
+        votes[choice]++;
+        userChoice = choice;
+        try { localStorage.setItem("box_office_showdown_vote", choice); } catch (e) {}
+        renderPoll();
+      }
+
+      btnDoom.onclick = () => castVote("doom");
+      btnSonic.onclick = () => castVote("sonic");
+      if (userChoice === "doom" || userChoice === "sonic") renderPoll();
+
+      function startParticles(canvasId, type, color) {
+        const canvas = document.getElementById(canvasId);
+        const ctx = canvas.getContext("2d");
+        let w, h;
+        let particles = [];
+
+        function makeParticle(randomY) {
+          if (type === "embers") {
+            return {
+              x: Math.random() * w,
+              y: randomY ? Math.random() * h : h + 10,
+              r: 1 + Math.random() * 2.5,
+              s: 0.4 + Math.random() * 1.2,
+              a: 0.3 + Math.random() * 0.6
+            };
+          }
+          return {
+            x: randomY ? Math.random() * w : -150,
+            y: Math.random() * h,
+            len: 40 + Math.random() * 110,
+            s: 6 + Math.random() * 10,
+            a: 0.15 + Math.random() * 0.4
+          };
+        }
+
+        function resize() {
+          w = canvas.width = canvas.offsetWidth;
+          h = canvas.height = canvas.offsetHeight;
+          const count = Math.floor((w * h) / (type === "embers" ? 9000 : 14000));
+          particles = [];
+          for (let i = 0; i < count; i++) particles.push(makeParticle(true));
+        }
+
+        function loop() {
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = color;
+          ctx.strokeStyle = color;
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            ctx.globalAlpha = p.a;
+            if (type === "embers") {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+              p.y -= p.s;
+              p.x += Math.sin(p.y / 30) * 0.4;
+              if (p.y < -10) particles[i] = makeParticle(false);
+            } else {
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p.x + p.len, p.y);
+              ctx.stroke();
+              p.x += p.s;
+              if (p.x > w + 10) particles[i] = makeParticle(false);
+            }
+          }
+          ctx.globalAlpha = 1;
+          requestAnimationFrame(loop);
+        }
+
+        resize();
+        loop();
+        window.addEventListener("resize", resize);
+      }
+
+      startParticles("fxDoom", "embers", "#7fd9a0");
+      startParticles("fxSonic", "speed", "#8db8f5");
+
+      function tick() {
+        const now = Date.now();
+        document.querySelectorAll(".countdown").forEach((el) => {
+          const diff = new Date(el.dataset.target) - now;
+          if (diff <= 0) {
+            el.innerHTML = '<div class="released">Out now!</div>';
+            return;
+          }
+          const d = Math.floor(diff / 86400000);
+          const h = Math.floor((diff / 3600000) % 24);
+          const m = Math.floor((diff / 60000) % 60);
+          const s = Math.floor((diff / 1000) % 60);
+          el.innerHTML = `<div><b>${d}</b><span>days</span></div>
+            <div><b>${h < 10 ? "0" + h : h}</b><span>hours</span></div>
+            <div><b>${m < 10 ? "0" + m : m}</b><span>min</span></div>
+            <div><b>${s < 10 ? "0" + s : s}</b><span>sec</span></div>`;
+        });
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    </script>
+    </body>
+</html>
